@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Gabungkan gambar menjadi PDF secara lokal langsung di browser.">
+  <title>Image to PDF Converter</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="site-header"><div class="brand"><span class="brand-icon">▣</span><span>Image<span class="brand-accent">toPDF</span></span></div><span class="header-pill">100% diproses di browser</span></header>
+    <section class="hero">
+      <div class="eyebrow">IMAGE TO PDF CONVERTER</div>
+      <h1>Ubah gambar jadi PDF.<br><span>Sekaligus, tanpa ribet.</span></h1>
+      <p>Gabungkan banyak gambar menjadi satu dokumen PDF. Atur ukuran halaman, orientasi, dan kualitas sesuai kebutuhan.</p>
+    </section>
+    <section class="workspace" aria-label="Konversi gambar ke PDF">
+      <div class="section-head"><h2>1. Pilih gambar</h2><span id="fileCount">Belum ada gambar</span></div>
+      <div id="dropZone" class="drop-zone" role="button" tabindex="0" aria-label="Pilih atau jatuhkan gambar">
+        <div class="upload-icon">↑</div><strong>Tarik & lepas gambar di sini</strong><span>atau <span class="browse">pilih file dari perangkat</span></span><small>JPG, JPEG, PNG, dan WebP · Bisa pilih banyak file</small>
+        <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden>
+      </div>
+      <div id="fileList" class="file-list" aria-live="polite"></div>
+      <div class="section-head settings-head"><h2>2. Atur dokumen PDF</h2></div>
+      <div class="settings-grid">
+        <div class="setting-box"><label for="pageSize">Ukuran kertas</label><select id="pageSize"><option value="a4" selected>A4</option><option value="letter">Letter</option><option value="fit">Sesuaikan dengan gambar</option></select></div>
+        <div class="setting-box"><label for="orientation">Orientasi halaman</label><select id="orientation"><option value="auto" selected>Otomatis mengikuti gambar</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div>
+        <div class="setting-box"><label for="margin">Margin halaman</label><select id="margin"><option value="0">Tanpa margin</option><option value="5">5 mm</option><option value="10" selected>10 mm</option><option value="15">15 mm</option></select></div>
+        <div class="setting-box quality-box"><label for="quality">Kualitas gambar <strong id="qualityLabel">90%</strong></label><input id="quality" type="range" min="50" max="100" step="5" value="90"><div class="range-label"><span>Ukuran kecil</span><span>Kualitas tinggi</span></div></div>
+      </div>
+      <button id="convertBtn" class="convert-btn" disabled>Konversi gambar ke PDF <span>→</span></button>
+      <div id="progressArea" class="progress-area" hidden role="status" aria-live="polite"><div class="progress-label"><strong id="progressText">Memproses…</strong><span id="progressPct">0%</span></div><div class="progress-track"><div id="progressBar" class="progress-bar"></div></div><p id="progressDetail"></p></div>
+      <div id="resultArea" class="result-area" hidden><div class="result-header"><span class="check">✓</span><div><strong>Konversi selesai!</strong><p id="resultText"></p></div></div><button id="downloadBtn" class="download-btn">⬇ Download PDF</button></div>
+      <div id="errorArea" class="error-area" hidden role="alert"></div>
+    </section>
+    <div class="features"><div><strong>🔒 Privat</strong><span>Gambar tidak diunggah ke server</span></div><div><strong>⚡ Praktis</strong><span>Banyak gambar, satu PDF</span></div><div><strong>📄 Fleksibel</strong><span>Atur ukuran dan orientasi halaman</span></div></div>
+    <footer>Image to PDF Converter · Berjalan langsung di browser · File tetap berada di perangkat Anda</footer>
+  </main>
+</body>
+</html>
